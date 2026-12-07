@@ -1,0 +1,27 @@
+.newPollCtacontainer {
+  display: flex;
+  padding: 1rem 3rem;
+  gap: 3rem;
+  min-width: 100%;
+  border: 1px solid var(--color-cocoa-faint);
+  border-radius: var(--radius-md);
+  background-color: inherit;
+}
+.ctaContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.ctaContent p {
+  font-weight: var(--font-bold);
+  margin-bottom: 0.5rem;
+}
+.ctaContent h2 {
+  font-weight: var(--font-extrabold);
+}
+.ctaContent a {
+  width: 200px;
+  padding: 0.5rem 0;
+  border-color: var(--color-tangerine);
+  color: var(--color-tangerine);
+}

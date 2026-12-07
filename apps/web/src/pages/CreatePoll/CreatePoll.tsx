@@ -1,12 +1,16 @@
 import {DragDropProvider} from "@dnd-kit/react";
 import {isSortable} from "@dnd-kit/react/sortable";
+import {useEffect} from "react";
 import {useFieldArray, useForm, useWatch, type Control} from "react-hook-form";
+import {useNavigate} from "react-router-dom";
 import {OptionInput} from "../../components/ui/OptionInput/OptionInput";
 import {PillButton} from "../../components/ui/PillButton/PillButton";
 import {PillButtonLink} from "../../components/ui/PillButtonLink/PillButtonLink";
-import {sendPoll} from "../../features/polls/api/pollsApi";
+import {LoadingState} from "../../features/feedback/components/LoadingState/LoadingState";
+import {useCreatePoll} from "../../features/polls/hooks/useCreatePoll";
 import type {CreatePollPayload} from "../../features/polls/types/poll.types";
 import style from "./CreatePoll.module.css";
+
 interface FormInputs {
   pollName: string;
   options: {name: string}[];
@@ -28,24 +32,26 @@ function TextAreaWatch({control}: {control: Control<FormInputs>}) {
 const defaultDateAndTime = new Date();
 defaultDateAndTime.setHours(defaultDateAndTime.getHours() + 1);
 
-async function submitCallback(formData: FormInputs) {
-  const closeAt = new Date(
-    `${formData.closingDate}T${formData.closingTime}`,
-  ).toISOString();
-
-  const CreatePollPayload: CreatePollPayload = {
-    title: formData.pollName,
-    pollType: formData.pollType,
-    options: formData.options,
-    suggestionsEnabled: formData.suggestions,
-    closeAt: closeAt,
-  };
-  const response = await sendPoll(CreatePollPayload);
-  console.log(response.ok);
-  console.log(response);
-}
-
 export function CreatePoll() {
+  const navigate = useNavigate();
+
+  function submitCallback(formData: FormInputs) {
+    const closeAt = new Date(
+      `${formData.closingDate}T${formData.closingTime}`,
+    ).toISOString();
+
+    const payload: CreatePollPayload = {
+      title: formData.pollName,
+      pollType: formData.pollType,
+      options: formData.options,
+      suggestionsEnabled: formData.suggestions,
+      closeAt: closeAt,
+    };
+    mutate(payload);
+  }
+
+  const {mutate, isPending, isError, isSuccess} = useCreatePoll();
+
   const {
     register,
     handleSubmit,
@@ -97,10 +103,19 @@ export function CreatePoll() {
     return true;
   };
 
+  useEffect(() => {
+    if (isSuccess) {
+      navigate("/polls");
+    }
+  }, [isSuccess, navigate]);
+
   return (
     <div className={style.creatorContainer}>
       <h1>Make a new poll</h1>
       <h2>Get the crew togetther and let them decide.</h2>
+      {isPending && (
+        <LoadingState variant='overlay'>Creating Poll...</LoadingState>
+      )}
       <form onSubmit={handleSubmit(submitCallback)}>
         <div className={style.card}>
           <h3 className={style.title}>The question</h3>
@@ -275,7 +290,7 @@ export function CreatePoll() {
           >
             Cancel
           </PillButtonLink>
-          <PillButton isDisabled={false} type='submit'>
+          <PillButton isDisabled={isPending} type='submit'>
             Create Poll{" "}
             <span>
               <i className='fa-solid fa-arrow-right'></i>

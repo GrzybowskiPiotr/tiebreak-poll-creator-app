@@ -1,30 +1,52 @@
 import {useState} from "react";
 import {useNavigate} from "react-router-dom";
 import {FormContainer} from "../../../components/ui/FormContainer/FormContainer";
+import {PillButton} from "../../../components/ui/PillButton/PillButton";
 import {authClient} from "../../../lib/auth-client";
+import {ErrorState} from "../../feedback/components/ErrorState/ErrorState";
+import type {ErrorConfig} from "./../../../lib/types";
+import {mapLoginError} from "./helper/mapLoginError";
+
 export function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
 
+  const [errorConfig, setErrorConfig] = useState<ErrorConfig | null>(null);
+
   async function submitHandler(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+
     const formData = {password, email};
-    const {data, error} = await authClient.signIn.email(formData);
-
-    if (data) {
-      navigate("/polls");
-    }
-
-    if (error) {
-      console.error(error.message);
-      return;
-    }
+    await authClient.signIn.email(formData, {
+      onSuccess() {
+        navigate("/polls");
+      },
+      onError(error) {
+        const errorConfig: ErrorConfig = mapLoginError(error.error);
+        setErrorConfig(errorConfig);
+      },
+    });
   }
 
   return (
     <FormContainer>
+      {errorConfig && (
+        <ErrorState
+          message={errorConfig.message}
+          title='Sign In Failed'
+          actions={[]}
+          dismissedAction={[
+            {
+              label: "Dismiss",
+              variant: "primary",
+              onclick: () => setErrorConfig(null),
+            },
+          ]}
+        ></ErrorState>
+      )}
       <h2>sign in</h2>
+
       <form onSubmit={submitHandler}>
         <label>
           <p>Your email</p>
@@ -48,7 +70,9 @@ export function LoginForm() {
             autoComplete='current-password'
           />
         </label>
-        <button type='submit'>Sign In</button>
+        <PillButton type='submit' variant='primary'>
+          Sign In
+        </PillButton>
       </form>
     </FormContainer>
   );

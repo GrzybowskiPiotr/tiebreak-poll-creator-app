@@ -52,11 +52,6 @@ function MobileMenu({onClickH, logOutHandler}) {
       name: "My Polls",
       onClickHandler: onClickH,
     },
-    {
-      to: "/polls",
-      name: "Closed",
-      onClickHandler: onClickH,
-    },
   ];
   return (
     <ul className={`${style.navContainer} ${style.mobile}`}>

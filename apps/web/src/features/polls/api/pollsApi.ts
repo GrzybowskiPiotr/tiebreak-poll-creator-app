@@ -1,13 +1,12 @@
-import type {CreatePollPayload} from "../types/poll.types";
-
-export function getPolls() {
+import type {CreatePollPayload, PollListItem} from "../types/poll.types";
+export function getPolls(): Promise<PollListItem[]> {
   const url = "/api/polls";
 
   return fetch(url).then((res) => {
     if (!res.ok) {
       throw new Error(`Resposnse status: ${res.status}`);
     }
-    return res.json();
+    return res.json() as Promise<PollListItem[]>;
   });
 }
 

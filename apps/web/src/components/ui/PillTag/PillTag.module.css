@@ -1,0 +1,9 @@
+.pillTag {
+  padding: 0.25rem 0.5rem;
+  border: none;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-butter);
+  color: var(--color-cocoa);
+  font-weight: var(--font-black);
+  text-transform: capitalize;
+}

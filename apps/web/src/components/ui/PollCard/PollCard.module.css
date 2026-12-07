@@ -1,0 +1,69 @@
+.cardContainer {
+  position: relative;
+  width: 100%;
+  border: var(--border-chip) solid var(--color-cocoa-soft);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.pollCardHeaderContainer {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.pollCardHeader {
+  display: flex;
+  flex-direction: column;
+}
+.statusLabel {
+  border: none;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-teal);
+  padding: 0.25rem 1.5rem;
+  height: fit-content;
+  text-transform: capitalize;
+  font-weight: bolder;
+  filter: brightness(1.6);
+}
+.splitLine {
+  width: 90%;
+  margin: 0.5rem 0;
+}
+.pollDetials {
+  display: flex;
+  gap: 1rem;
+}
+.pollDetials p span {
+  margin-right: 0.5rem;
+}
+.openDetailsIcon {
+  cursor: pointer;
+  display: flex;
+  place-items: center;
+  transition: transform 0.3s ease;
+}
+.openDetailsIcon_opened {
+  transform: rotate(180deg);
+}
+.detailsContainer {
+  display: flex;
+  justify-content: space-between;
+}
+.details {
+  display: none;
+  margin-top: 1rem;
+}
+.detailsOpened {
+  display: block;
+  height: fit-content;
+}
+.needAtention {
+  background-color: var(--color-teal-soft);
+  border-color: var(--color-teal);
+}
+div[data-type="pillTag"] {
+  position: absolute;
+  top: -1rem;
+  font-size: 0.9rem;
+}

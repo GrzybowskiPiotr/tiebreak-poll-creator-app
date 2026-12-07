@@ -1,0 +1,11 @@
+.pollListContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+}
+.pollListContainer ul {
+  min-width: 100%;
+}

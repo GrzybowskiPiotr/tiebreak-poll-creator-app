@@ -1,0 +1,33 @@
+.errorContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.generic {
+  position: fixed;
+  top: 0;
+  min-width: 100vw;
+  min-height: 100vh;
+  background-color: #fffbf2cc;
+  z-index: 9999;
+}
+.error {
+  background-color: var(--color-butter);
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  border: var(--border-card) solid var(--color-butter-deep);
+  max-width: 90%;
+}
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.crossIcon {
+  color: var(--color-tangerine);
+  margin-right: 1rem;
+}
+.message {
+  font-weight: var(--font-bold);
+}
