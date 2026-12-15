@@ -6,6 +6,7 @@ import {ErrorState} from "../features/feedback/components/ErrorState/ErrorState"
 import {requireAuthLoader} from "../lib/requireAuthLoader";
 import {CreatePoll} from "../pages/CreatePoll/CreatePoll";
 import {Landing} from "../pages/Landing/Landing";
+import {PollDetails} from "../pages/PollDetails/PollDetails";
 import {PollsList} from "../pages/Polls/PollsList";
 
 export const router = createBrowserRouter([
@@ -47,6 +48,10 @@ export const router = createBrowserRouter([
           {
             path: "polls/new",
             element: <CreatePoll />,
+          },
+          {
+            path: "polls/:poll_id",
+            element: <PollDetails />,
           },
         ],
       },

@@ -47,14 +47,14 @@ export function PollsList() {
       ) : (
         <ul>
           {polls.data.map((poll, i) => {
+            let isFeatured = false;
             if (i == 0) {
-              poll.needAttention = true;
-              console.log(poll);
+              isFeatured = true;
             }
 
             return (
               <li key={poll.id}>
-                <PollCard poll={poll} />
+                <PollCard poll={poll} isFeatured={isFeatured} />
               </li>
             );
           })}
