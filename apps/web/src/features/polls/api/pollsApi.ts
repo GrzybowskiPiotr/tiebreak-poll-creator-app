@@ -1,4 +1,5 @@
 import type {CreatePollPayload, PollListItem} from "../types/poll.types";
+
 export function getPolls(): Promise<PollListItem[]> {
   const url = "/api/polls";
 
@@ -23,4 +24,8 @@ export function sendPoll(data: CreatePollPayload) {
     }
     return res.json();
   });
+}
+
+export function getPollDetails(poll_id: string) {
+  const url = `/api/polls/${poll_id}`;
 }

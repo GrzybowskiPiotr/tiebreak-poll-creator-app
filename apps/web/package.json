@@ -12,6 +12,7 @@
   "dependencies": {
     "@dnd-kit/react": "^0.5.3",
     "@tanstack/react-query": "^5.105.0",
+    "@tiebreak/shared": "workspace:*",
     "better-auth": "^1.7.12",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",

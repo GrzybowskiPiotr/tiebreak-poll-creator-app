@@ -13,5 +13,4 @@ export type PollListItem = {
   close_at: string;
   suggestions_enabled: boolean;
   status: "open" | "closed" | "reopened";
-  needAttention?: boolean;
 };

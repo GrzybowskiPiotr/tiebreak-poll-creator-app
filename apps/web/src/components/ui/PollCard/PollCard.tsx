@@ -1,24 +1,28 @@
-import {useState} from "react";
 import type {PollListItem} from "../../../features/polls/types/poll.types";
 
+import {PillButtonLink} from "../PillButtonLink/PillButtonLink";
 import {PillTag} from "../PillTag/PillTag";
 import style from "./PollCard.module.css";
-export function PollCard({poll}: {poll: PollListItem}) {
+
+interface PollCardProps {
+  poll: PollListItem;
+  isFeatured?: boolean;
+}
+
+export function PollCard({poll, isFeatured}: PollCardProps) {
   const pollCloseDateAndHouers = new Date(poll.close_at);
   const pollCloseDate = pollCloseDateAndHouers.toLocaleDateString();
-  const pollCloseHouers = pollCloseDateAndHouers.toLocaleTimeString("pl-PL", {
+  const pollCloseHouers = pollCloseDateAndHouers.toLocaleTimeString(undefined, {
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
   });
 
-  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
-
   return (
     <article
-      className={`${style.cardContainer} ${poll.needAttention ? style.needAtention : ""}`}
+      className={`${style.cardContainer} ${isFeatured ? style.needAtention : ""}`}
     >
-      {poll.needAttention && <PillTag text='needs attention' />}
+      {isFeatured && <PillTag text='needs attention' />}
       <div className={style.pollCardHeaderContainer}>
         <div className={style.pollCardHeader}>
           <h2>{poll.title}</h2>
@@ -47,20 +51,14 @@ export function PollCard({poll}: {poll: PollListItem}) {
             0 sugestions
           </p>
         </div>
-
-        <p
-          className={`${style.openDetailsIcon} ${isDetailsOpen && style.openDetailsIcon_opened}`}
-          onClick={() => setIsDetailsOpen(!isDetailsOpen)}
+        <PillButtonLink
+          variant='outline'
+          to={`/polls/${poll.id}`}
+          className={style.viewPollButton}
         >
-          <i className='fa-solid fa-circle-chevron-down'></i>
-        </p>
+          View poll
+        </PillButtonLink>
       </div>
-      <section
-        className={`${style.details} ${isDetailsOpen && style.detailsOpened}`}
-      >
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Veritatis,
-        numquam?
-      </section>
     </article>
   );
 }
